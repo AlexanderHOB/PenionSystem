@@ -7,15 +7,20 @@ Vue.use(Vuex)
 export default new Vuex.Store({
   state: {
     token: 'token',
+    testApiKey: process.env.VUE_APP_API_KEY,
+    auth: {},
+    user: {
+      rol: 'mozo'
+    },
     // Sidenav
     drawerState: true,
     miniState: true,
     // Data para la conexión a la API
-    // url: 'http://192.168.1.2:8000/api/',
-    url: 'http://127.0.0.1:8000/api/',
+    url: 'http://192.168.1.2:8000/api/',
+    // url: 'http://127.0.0.1:8000/api/',
     config: {
       headers: {
-        Authorizations: '$2y$10$atNNB9MLMCVmT1O9nG4PkugiTsDwtPoFe2uLwC0Lsrf.q0GUFCXgK',
+        Apikey: '$2y$10$atNNB9MLMCVmT1O9nG4PkugiTsDwtPoFe2uLwC0Lsrf.q0GUFCXgK',
         'Content-Type': 'application/json'
       }
     },
@@ -88,6 +93,12 @@ export default new Vuex.Store({
     },
     searchDisabledMutation(state, value){
       state.searchDisabled = value;
+    },
+    tokenMutation(state, value){
+      state.token = value;
+    },
+    authMutation(state, value){
+      state.auth = value;
     },
     allMesasMutation(state, action){
       state.allMesasState = action;

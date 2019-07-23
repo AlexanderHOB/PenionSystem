@@ -1,10 +1,10 @@
 <template>
   <v-app>
-    <template v-if="token !== 'token'">
+    <template v-if="token !== 'token' || (token === 'token' && user.rol === 'mozo')">
       <router-view />
     </template>
 
-    <template  v-else>
+    <template  v-if="token === 'token' && user.rol === 'admin'">
       <Sidenav />
       <v-content>
         <Header />
@@ -34,7 +34,7 @@
       ...mapMutations(['drawerMutation', 'miniMutation'])
     },
     computed: {
-      ...mapState(['token', 'drawerState', 'miniState']),
+      ...mapState(['token', 'user', 'drawerState', 'miniState']),
 
     }
   }
@@ -152,7 +152,8 @@ img {
 }
 
 // HEADER
-.header-waves .v-image__image {
+.header-waves .v-image__image,
+.mozo-header-waves .v-image__image {
   background-repeat: repeat-x;
 }
 
