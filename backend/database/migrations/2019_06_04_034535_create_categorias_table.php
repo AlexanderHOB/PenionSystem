@@ -17,7 +17,7 @@ class CreateCategoriasTable extends Migration
             $table->increments('id');
             $table->string('nombre',70);
             $table->string('descripcion',250)->nullable()->default('Sin Descripción');
-            $table->boolean('condicion')->default(1);
+            $table->boolean('condicion')->default(1); //Estado de la categoria
             $table->timestamps();
         });
     }
