@@ -19,3 +19,8 @@ yarn-error.log*
 *.njsproj
 *.sln
 *.sw?
+
+# local env files
+.env
+# Chrome/Electron crash logs
+debug.log

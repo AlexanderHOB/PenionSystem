@@ -97,7 +97,7 @@ npm run serve     # development server
 npm run build     # production build
 ```
 
-The frontend reads `VUE_APP_API_URL` (base URL of the Laravel API) and `VUE_APP_APIKEY` from `frontend/.env`.
+The frontend reads `VUE_APP_API_URL` (base URL of the Laravel API) and `VUE_APP_APIKEY` from `frontend/.env`. Create it from the template with `cp .env.example .env` and fill in your values.
 
 ## Context
 
